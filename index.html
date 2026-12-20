@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E1B4B">
+  <meta id="color-scheme-meta" name="color-scheme" content="light only">
+  <script>
+    (() => {
+      let theme = 'light';
+      try {
+        const saved = localStorage.getItem('itu-lms-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch (_) { /* Storage can be disabled in private contexts. */ }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0F111A' : '#1E1B4B');
+      document.getElementById('color-scheme-meta')?.setAttribute('content', theme === 'dark' ? 'dark only' : 'light only');
+    })();
+  </script>
+  <meta name="description" content="ITU LMS — Information Technology University Lahore student learning portal">
+  <title>ITU LMS | Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=6">
+  <!-- CDN-only runtime: Supabase Auth/DB/Storage, Chart.js, PDF.js and Mammoth for local source extraction. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
+  <script src="./script.js?v=6" defer></script>
+</head>
+<body>
+  <div id="appRoot">
+    <!-- Logo note: script.js renders an inline ITU-style placeholder. Swap its logoMarkup() output for <img src="assets/itu-logo.png" alt="Information Technology University Lahore"> to use official artwork. -->
+    <section id="authView" class="auth-view hidden" aria-label="ITU LMS authentication">
+      <div class="auth-brand-panel">
+        <div class="auth-brand-lockup" id="authLogo"></div>
+        <div class="auth-brand-copy">
+          <span class="eyebrow">INFORMATION TECHNOLOGY UNIVERSITY LAHORE</span>
+          <h1>Learn with purpose.<br><span>Build what’s next.</span></h1>
+          <p>Your classes, coursework, and academic progress — together in one secure place.</p>
+        </div>
+        <div class="auth-brand-foot"><span class="status-dot"></span> Student learning portal</div>
+      </div>
+      <main class="auth-main">
+        <div class="auth-mobile-logo" id="authMobileLogo"></div>
+        <div class="auth-card" id="authCard"></div>
+        <p class="auth-legal">Information Technology University Lahore <span>·</span> Secure student access</p>
+      </main>
+    </section>
+
+    <section id="portalView" class="portal-view hidden" aria-label="Student portal">
+      <aside class="desktop-sidebar" aria-label="Primary navigation">
+        <div class="sidebar-brand" id="sidebarLogo"></div>
+        <nav class="sidebar-nav" id="desktopNav"></nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-demo-mode desktop-demo-banner hidden" id="desktopDemoBanner" role="status">
+            <span class="demo-banner-icon" data-icon="sparkles"></span>
+            <span class="sidebar-demo-label"><strong>Demo Mode</strong> ·</span>
+            <button type="button" class="demo-banner-action" data-action="show-setup">Setup</button>
+          </div>
+          <button class="nav-item logout-nav" type="button" data-action="logout">
+            <span class="nav-icon" data-icon="log-out"></span><span>Logout</span>
+          </button>
+          <div class="sidebar-version">ITU LMS <span>·</span> Student Portal</div>
+        </div>
+      </aside>
+
+      <header class="mobile-header">
+        <button class="icon-button mobile-menu-button" type="button" aria-label="Open navigation menu" data-action="open-drawer" id="mobileMenuButton">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="mobile-header-logo" id="mobileLogo"></div>
+        <div class="mobile-header-actions">
+          <button class="icon-button notification-trigger" type="button" aria-label="Notifications" data-action="toggle-notifications">
+            <span data-icon="bell"></span><span class="notification-dot" id="mobileNotificationCount">3</span>
+          </button>
+          <button class="avatar avatar-small" type="button" aria-label="Open profile menu" data-action="toggle-profile" id="mobileAvatar">MK</button>
+        </div>
+        <div id="mobilePopoverRoot" class="mobile-popover-root"></div>
+      </header>
+
+      <div class="drawer-scrim" id="drawerScrim" data-action="close-drawer"></div>
+      <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+        <div class="drawer-top"><div id="drawerLogo"></div><button class="icon-button" aria-label="Close menu" data-action="close-drawer"><span data-icon="x"></span></button></div>
+        <div id="mobileDrawerNav"></div>
+        <div id="mobileThemeToggleRoot"></div>
+        <div class="drawer-demo-pill hidden" id="mobileDemoBanner" role="status">
+          <span class="demo-banner-icon" data-icon="sparkles"></span>
+          <span><strong>Demo Mode</strong> ·</span>
+          <button type="button" class="demo-banner-action" data-action="show-setup">Setup</button>
+        </div>
+        <button class="nav-item logout-nav drawer-logout" type="button" data-action="logout"><span class="nav-icon" data-icon="log-out"></span><span>Logout</span></button>
+      </aside>
+
+      <main class="workspace">
+        <div class="app-layout">
+          <section class="announcement-bar" id="announcementBar" aria-label="Latest announcement"></section>
+          <div class="utility-toolbar" id="utilityToolbar"></div>
+          <section class="route-content" id="routeContent" tabindex="-1" aria-live="polite"></section>
+          <aside class="right-sidebar" id="rightSidebar" aria-label="Academic calendar and announcements"></aside>
+        </div>
+      </main>
+
+      <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+        <button class="bottom-nav-item" type="button" data-route="dashboard"><span data-icon="home"></span><span>Home</span></button>
+        <button class="bottom-nav-item" type="button" data-route="courses"><span data-icon="book-open"></span><span>Courses</span></button>
+        <button class="bottom-nav-item" type="button" data-route="grades"><span data-icon="chart-column"></span><span>Grades</span></button>
+        <button class="bottom-nav-item" type="button" data-action="open-more"><span data-icon="ellipsis"></span><span>More</span></button>
+      </nav>
+      <div class="bottom-sheet-scrim" id="bottomSheetScrim" data-action="close-more"></div>
+      <section class="more-sheet" id="moreSheet" aria-label="More navigation">
+        <div class="sheet-handle"></div>
+        <div class="sheet-heading"><div><span class="eyebrow">STUDENT PORTAL</span><h2>More</h2></div><button class="icon-button" aria-label="Close" data-action="close-more"><span data-icon="x"></span></button></div>
+        <div id="moreSheetNav" class="more-sheet-grid"></div>
+        <button class="sheet-logout" type="button" data-action="logout"><span data-icon="log-out"></span> Sign out</button>
+      </section>
+    </section>
+
+    <div id="modalRoot"></div>
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6cd69f70d1bbce1',t:'MTc5Nzc1Njc3OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6cd69f70d1bbce1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

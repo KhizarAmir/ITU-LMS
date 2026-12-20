@@ -4,8 +4,8 @@
  * Never put a service_role key in this browser file. RLS is the security boundary.
  */
 const SUPABASE_CONFIG = Object.freeze({
-  SUPABASE_URL: 'https://YOUR-PROJECT.supabase.co',
-  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
+  SUPABASE_URL: 'https://zcqrgdqsutaezenjawqb.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_S93LnGCNLFsbfi-9XUWyEQ_nGQBF8yG',
   USE_EDGE_FUNCTION_FOR_STUDY: false
 });
 const STORAGE_BUCKET = 'itu-student-sources';
